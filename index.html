@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đèn Kéo Quân (Rằm Trung Thu)</title>
+    <!-- Tải Tailwind CSS để tạo kiểu nhanh chóng -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải phông chữ Inter của Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Thiết lập phông chữ Inter cho toàn bộ trang */
+        body {
+            font-family: 'Inter', sans-serif;
+            perspective: 1200px; /* Thiết lập góc nhìn 3D */
+            background-color: #f7e0c4; /* Màu nền ấm áp */
+        }
+
+        /* Định nghĩa hiệu ứng quay đèn (rotation) */
+        @keyframes spin {
+            from { transform: translateZ(-200px) rotateY(0deg); }
+            to { transform: translateZ(-200px) rotateY(360deg); }
+        }
+
+        /* Container của khối 3D (Đèn kéo quân) */
+        .lantern-cube {
+            width: 400px; /* Chiều rộng của đèn */
+            height: 400px; /* Chiều cao của đèn */
+            position: relative;
+            transform-style: preserve-3d; /* Giữ các mặt trong không gian 3D */
+            /* Animation mặc định: quay liên tục */
+            animation: spin 12s infinite linear;
+            cursor: pointer; /* Thay đổi con trỏ để gợi ý tương tác */
+        }
+
+        /* Khi đèn bị dừng (do rê chuột vào) */
+        .lantern-cube.paused {
+            animation-play-state: paused;
+        }
+
+        /* Định kiểu chung cho 6 mặt của khối */
+        .face {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: white;
+            border: 4px solid #ff9900; /* Viền màu trung thu */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            background-size: cover;
+            background-position: center;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Thiết lập vị trí 6 mặt trong không gian 3D */
+        .front { transform: rotateY(0deg) translateZ(200px); }
+        .back { transform: rotateY(180deg) translateZ(200px); }
+        .right { transform: rotateY(90deg) translateZ(200px); }
+        .left { transform: rotateY(-90deg) translateZ(200px); }
+        .top { transform: rotateX(90deg) translateZ(200px); }
+        .bottom { transform: rotateX(-90deg) translateZ(200px); }
+
+        /* Hiệu ứng khi rê chuột vào: làm nổi bật bằng cách tăng độ sáng (opacity) */
+        .lantern-cube:hover .face {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <!-- Tiêu đề và hướng dẫn -->
+    <header class="text-center mb-10 p-5 bg-white/70 backdrop-blur-sm rounded-xl shadow-lg">
+        <h1 class="text-5xl font-bold text-orange-600 mb-2">Đèn Kéo Quân Trung Thu</h1>
+        <p class="text-lg text-gray-700">6 Mặt, 6 Hình Ảnh. Hãy rê chuột vào bất kỳ mặt nào để đèn dừng lại, và rê chuột ra để đèn quay tiếp!</p>
+    </header>
+
+    <!-- Khung chứa đèn kéo quân 3D -->
+    <div class="scene flex items-center justify-center h-[500px]">
+        <div id="lantern" class="lantern-cube">
+            <!-- Mặt 1: Chân Dung Cá Nhân -->
+            <div class="face front bg-red-500 shadow-xl">
+                <img src="img/anh1.jpg" alt="Chân dung" class="w-full h-full object-cover">
+                <span class="absolute top-0 left-0 bg-black/50 p-2 text-sm font-semibold rounded-br-lg">Chân Dung (Tôi)</span>
+            </div>
+
+            <!-- Mặt 2: Chị Hằng -->
+            <div class="face back bg-green-500 shadow-xl">
+                <img src="img/anh2.jpg" alt="Chị Hằng" class="w-full h-full object-cover">
+                <span class="absolute top-0 left-0 bg-black/50 p-2 text-sm font-semibold rounded-br-lg">Chị Hằng</span>
+            </div>
+
+            <!-- Mặt 3: Chú Cuội -->
+            <div class="face right bg-blue-500 shadow-xl">
+                <img src="img/anh3.jpg" alt="Chú Cuội" class="w-full h-full object-cover">
+                <span class="absolute top-0 left-0 bg-black/50 p-2 text-sm font-semibold rounded-br-lg">Chú Cuội</span>
+            </div>
+
+            <!-- Mặt 4: Bánh Trung Thu -->
+            <div class="face left bg-pink-500 shadow-xl">
+                <img src="img/anh4.jpg" alt="Bánh Trung Thu" class="w-full h-full object-cover">
+                <span class="absolute top-0 left-0 bg-black/50 p-2 text-sm font-semibold rounded-br-lg">Bánh Trung Thu</span>
+            </div>
+
+            <!-- Mặt 5: Múa Lân -->
+            <div class="face top bg-cyan-500 shadow-xl">
+                <img src="img/anh5.jpg" alt="Múa Lân" class="w-full h-full object-cover">
+                <span class="absolute top-0 left-0 bg-black/50 p-2 text-sm font-semibold rounded-br-lg">Múa Lân</span>
+            </div>
+
+            <!-- Mặt 6: Trăng Rằm -->
+            <div class="face bottom bg-yellow-500 shadow-xl">
+                <img src="img/anh6.jpg" alt="Trăng Rằm" class="w-full h-full object-cover">
+                <span class="absolute top-0 left-0 bg-black/50 p-2 text-sm font-semibold rounded-br-lg">Trăng Rằm</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Javascript để xử lý tương tác rê chuột -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lantern = document.getElementById('lantern');
+
+            if (lantern) {
+                // 1. Dừng quay khi chuột rê vào (mouseenter)
+                lantern.addEventListener('mouseenter', () => {
+                    // Thêm class 'paused' để kích hoạt animation-play-state: paused;
+                    lantern.classList.add('paused');
+                    console.log('Đèn dừng quay.');
+                });
+
+                // 2. Quay tiếp khi chuột rê ra (mouseleave)
+                lantern.addEventListener('mouseleave', () => {
+                    // Loại bỏ class 'paused' để animation tiếp tục
+                    lantern.classList.remove('paused');
+                    console.log('Đèn tiếp tục quay.');
+                });
+            } else {
+                console.error("Không tìm thấy phần tử đèn kéo quân (id='lantern').");
+            }
+        });
+    </script>
+</body>
+</html>
